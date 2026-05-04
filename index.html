@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Vibe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <span>MusicEra</span>
+            </div>
+            <nav class="nav">
+                <div class="nav-item active" data-view="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </div>
+                <div class="nav-item" data-view="playlists">
+                    <i class="fas fa-list"></i>
+                    <span>Playlists</span>
+                </div>
+                <div class="nav-item" data-view="liked">
+                    <i class="fas fa-heart"></i>
+                    <span>Liked Songs</span>
+                </div>
+            </nav>
+            <div class="playlists-section">
+                <div class="playlists-header">
+                    <h3>My Playlists</h3>
+                    <button id="createPlaylistBtn" class="btn-create-playlist">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div id="playlistsList" class="playlists-list"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search songs...">
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <!-- Content Views -->
+            <div class="content-area">
+                <!-- Home View -->
+                <section id="homeView" class="view active">
+                    <div class="section">
+                        <h2>All Songs</h2>
+                        <div id="songsList" class="songs-grid"></div>
+                    </div>
+                </section>
+
+                <!-- Playlists View -->
+                <section id="playlistsView" class="view">
+                    <div class="section">
+                        <h2>Your Playlists</h2>
+                        <div id="playlistsGrid" class="playlists-grid"></div>
+                    </div>
+                </section>
+
+                <!-- Playlist Detail View -->
+                <section id="playlistDetailView" class="view">
+                    <div class="playlist-header">
+                        <button class="btn-back">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <h2 id="playlistTitle"></h2>
+                        <button id="deletePlaylistBtn" class="btn-delete-playlist">
+                            <i class="fas fa-trash"></i> Delete Playlist
+                        </button>
+                    </div>
+                    <div id="playlistSongs" class="songs-grid"></div>
+                </section>
+
+                <!-- Liked Songs View -->
+                <section id="likedView" class="view">
+                    <div class="section">
+                        <h2>Liked Songs</h2>
+                        <div id="likedSongs" class="songs-grid"></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Player Bar -->
+    <div class="player-bar">
+        <div class="player-info">
+            <img id="playerImg" src="" alt="">
+            <div class="player-details">
+                <div id="playerTitle" class="player-title">Select a song</div>
+                <div id="playerArtist" class="player-artist">Unknown Artist</div>
+            </div>
+        </div>
+
+        <div class="player-controls">
+            <button id="prevBtn" class="btn-player">
+                <i class="fas fa-step-backward"></i>
+            </button>
+            <button id="playBtn" class="btn-player btn-play-large">
+                <i class="fas fa-play"></i>
+            </button>
+            <button id="nextBtn" class="btn-player">
+                <i class="fas fa-step-forward"></i>
+            </button>
+        </div>
+
+        <div class="player-progress">
+            <span id="currentTime">0:00</span>
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+            <span id="duration">0:00</span>
+        </div>
+
+        <div class="player-volume">
+            <i class="fas fa-volume-up"></i>
+            <input type="range" id="volumeControl" min="0" max="100" value="70">
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="audioPlayer"></audio>
+
+    <!-- Modals -->
+    <div id="playlistModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Playlist</h2>
+            <input type="text" id="playlistNameInput" placeholder="Playlist name...">
+            <button id="createPlaylistConfirm" class="btn-primary">Create</button>
+        </div>
+    </div>
+
+    <div id="addToPlaylistModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add to Playlist</h2>
+            <div id="playlistsForAdding" class="playlists-for-adding"></div>
+            <button id="createNewPlaylistFromModal" class="btn-secondary">Create New Playlist</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
